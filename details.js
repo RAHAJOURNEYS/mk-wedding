@@ -41,7 +41,7 @@ window.DETAILS = {
       ]
     },
     {
-      id: "darees", name: "Darees & Pannat", arabic: "پرنوانو", date: "2027-01-16", start: "17:30", end: "22:30",
+      id: "darees", name: "Darees & Panarwanu", arabic: "پرنوانو", date: "2027-01-16", start: "17:30", end: "22:30",
       dress: "Libas al-Anwar", theme: "Maroon", place: "masjid",
       travel: "About 15 to 25 min from the hotel in Saturday evening traffic",
       plan: [
