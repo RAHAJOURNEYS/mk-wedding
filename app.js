@@ -84,6 +84,23 @@ const firstTouch = e => { if (begun || e.target.closest?.("#mute")) return; play
 document.addEventListener("visibilitychange", () => { if (document.hidden) music.pause(); else if (begun) play(); });
 play(); paint();
 
+/* ---------- Visitor and tap counter (GoatCounter, no cookies, no names) ----------
+   See the numbers at https://kmmk.goatcounter.com. Everything from this website starts with "mk/". */
+const counting = location.protocol === "https:" && !navigator.webdriver && !/[?&]on=/.test(location.search);
+const tally = (path, title, event, every) => { if (!counting) return;
+  const q = new URLSearchParams({ p: "mk/" + path, t: "MK: " + title, s: screen.width, rnd: Math.random().toString(36).slice(2, 7) });
+  if (document.referrer) q.set("r", document.referrer); if (event) q.set("e", "true"); if (every) q.set("ns", "true");
+  const u = "https://kmmk.goatcounter.com/count?" + q; try { if (!navigator.sendBeacon?.(u)) new Image().src = u; } catch { } };
+const tapName = e => { const h = e.getAttribute("href") || "";
+  return /wa\.me\/97334678653/.test(h) ? "WhatsApp Mustafa" : /wa\.me\/60122013481/.test(h) ? "WhatsApp Mulla Yunus" : /wa\.me\/\?/.test(h) ? "Share places on WhatsApp" : /waze\.com/.test(h) ? "Open in Waze"
+    : /google\.[a-z.]+\/maps|maps\.app/.test(h) ? "Open Google Maps" : /^tel:/.test(h) ? "Call" : /\.ics|^data:text\/calendar|calendar\.google/.test(h) ? "Add to calendar" : h[0] === "#" ? "Go to " + (h.slice(1) || "home")
+    : e.dataset.l ? "Language " + e.dataset.l : e.id === "tap" || e.id === "opening" ? "Open the doors" : e.type === "checkbox" ? "Tick " + e.dataset.k : e.id === "on" ? "Explore: when" : e.id === "mood" ? "Explore: mood" : e.getAttribute("aria-label") || e.textContent.trim().replace(/\s+/g, " ").slice(0, 60) || "Other"; };
+addEventListener("click", ev => { const e = ev.target.closest?.("a,button,input,select,#opening:not(.open)"); if (!e || !ev.isTrusted && e.type !== "checkbox") return; const n = tapName(e), at = document.body.classList.contains("closed") ? "opening" : document.body.dataset.page;
+  tally("all-taps", "All taps", 1, 1); tally(`tap/${at}/${n}`, `${n} (${at})`, 1, 1); }, true);
+let seen = ""; const pageSeen = k => { if (k !== seen) { seen = k; setTimeout(() => tally("page/" + k, "Page: " + W2(k), 0), 600); } };
+const W2 = k => k === "home" ? "Home" : W[k][0];
+tally("visitors", "Visitors", 0);
+
 /* ---------- Opening ---------- */
 const op = $("#opening"); let opened = false;
 const enter = () => { op.classList.add("gone"); document.body.classList.remove("closed"); setTimeout(() => op.hidden = true, calm ? 0 : 1250); route(); };
@@ -298,6 +315,7 @@ function route(keep) {
   paintWx();
   if (!calm && keep !== true) $$(".tiles .ic *, .head > .ic *", view).forEach(e => e.setAttribute("pathLength", 1));
   if (k === "home" && !calm && !keep) count();
+  if (!document.body.classList.contains("closed")) pageSeen(k);
   document.title = k === "home" ? "Mustafa & Khadijah · Kuala Lumpur" : W[k][0] + " · Mustafa & Khadijah";
   if (keep !== true) { scrollTo(0, 0); if (!document.body.classList.contains("closed") && k !== "home") $("h1", view)?.focus({ preventScroll: true }); }
 }
