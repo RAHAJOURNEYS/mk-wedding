@@ -136,3 +136,4 @@ h1 .kz .lt,h2 .kz .lt{font-family:var(--serif);font-size:.88em}.tiles .kz .lt{fo
 .fn.darees .fart{opacity:1}.med{width:136px;right:18px;top:20px;filter:drop-shadow(0 10px 14px #0006)}.fart .med{box-shadow:none}.fn.darees h2{max-width:200px;min-height:88px}
 .med{width:150px;right:10px;top:12px}.fart .med{border-radius:0;filter:none}.fn.darees :is(h2,.date){max-width:calc(100% - 136px)}@media(max-width:350px){.med{width:118px;right:6px}.fn.darees :is(h2,.date){max-width:calc(100% - 108px)}.fn.darees h2{font-size:2.1rem}}
 .fn.darees h2{font-size:2.45rem}@media(max-width:350px){.fn.darees h2{font-size:1.9rem}}
+.head>.ic{width:80px;height:80px;top:8px}
