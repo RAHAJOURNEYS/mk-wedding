@@ -19,10 +19,12 @@ window.DETAILS = {
     backup: { name: "", phone: "" }
   },
 
+  // travel: estimated time by road, with the usual traffic at that hour.
   functions: [
     {
       id: "shitaabi", name: "Shitaabi", arabic: "شتابي", date: "2027-01-14", start: "18:30", end: "22:30",
       dress: "Libas al-Anwar", theme: "White Pearls", place: "masjid",
+      travel: "About 20 to 35 min from the hotel in Thursday evening traffic",
       plan: [
         ["6:30 pm", "Ladies"],
         ["7:20 pm", "Gents join for Maghrib namaaz"],
@@ -32,6 +34,7 @@ window.DETAILS = {
     {
       id: "mosalo", name: "Mama Mosalo", arabic: "ماما موسالو", date: "2027-01-15", start: "12:00", end: "14:30",
       dress: "", theme: "Sky Blue", place: "pj",
+      travel: "About 30 to 45 min from the hotel in Friday midday traffic",
       plan: [
         ["12:00 pm", "Mama Mosalo"],
         ["Afterwards", "Lunch"]
@@ -40,6 +43,7 @@ window.DETAILS = {
     {
       id: "darees", name: "Darees & Pannat", arabic: "پرنوانو", date: "2027-01-16", start: "17:30", end: "22:30",
       dress: "Libas al-Anwar", theme: "Maroon", place: "masjid",
+      travel: "About 15 to 25 min from the hotel in Saturday evening traffic",
       plan: [
         ["5:30 to 7:15 pm", "Photographs"],
         ["7:21 pm", "Maghrib namaaz"],
@@ -52,7 +56,8 @@ window.DETAILS = {
   places: {
     airport: {
       name: "Kuala Lumpur International Airport (KLIA)", address: "KLIA, 64000 Sepang, Selangor, Malaysia",
-      map: "https://www.google.com/maps/search/?api=1&query=KLIA+Terminal+1"
+      map: "https://www.google.com/maps/search/?api=1&query=KLIA+Terminal+1",
+      travel: "To the hotel: about 1 hour to 1 hour 15 min. On weekdays from 5 to 8 pm, allow about 1½ hours."
     },
     hotel: {
       name: "Four Points by Sheraton Kuala Lumpur, City Centre",

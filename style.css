@@ -131,3 +131,7 @@ h1 .kz .lt,h2 .kz .lt{font-family:var(--serif);font-size:.88em}.tiles .kz .lt{fo
 #mdac-out~.muted{margin:14px 0 10px}
 .fn .fen{margin-top:-2px;opacity:.85}
 .count.today strong .kz{font-size:1em;line-height:1.4}.fn h2 .kz{line-height:1.3}
+.wx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 10px}.wx>div{display:grid;justify-items:center;align-content:start;gap:3px;text-align:center;padding:14px 4px 13px;border-radius:22px;background:linear-gradient(#e3f1fa,#fffdf8);border:1px solid #cfe2ee}.wx svg{width:58px;height:58px}.wx strong{font:600 2rem/1 var(--serif);font-variant-numeric:lining-nums}.wx small{font-size:.62em;color:var(--soft);margin-left:5px}.wx span{line-height:1.25}.wx em{font-style:normal;font-size:.92rem;color:#2c6487}.fwx:empty{display:none}.fwx svg{width:28px;height:28px;flex:none}
+.wx strong{font-size:min(2rem,7.4vw)!important}
+.fn.darees .fart{opacity:1}.med{width:136px;right:18px;top:20px;filter:drop-shadow(0 10px 14px #0006)}.fart .med{box-shadow:none}.fn.darees h2{max-width:200px;min-height:88px}
+.med{width:150px;right:10px;top:12px}.fart .med{border-radius:0;filter:none}.fn.darees :is(h2,.date){max-width:calc(100% - 136px)}@media(max-width:350px){.med{width:118px;right:6px}.fn.darees :is(h2,.date){max-width:calc(100% - 108px)}.fn.darees h2{font-size:2.1rem}}
