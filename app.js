@@ -304,4 +304,8 @@ function route(keep) {
 function count() { const e = $("[data-n]"); if (!e) return; const n = +e.dataset.n, s = performance.now(); const f = t => { const p = Math.min(1, (t - s) / 900); e.textContent = Math.round(n * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
 addEventListener("hashchange", () => { closeSheet(); if (!op.hidden && opened) { op.hidden = true; document.body.classList.remove("closed"); } route(); });
 loadWx(); route();
+/* Coming back to an open tab: if the website has changed since, load the new one */
+const ver = t => (t.match(/app\.js\?v=(\d+)/) || [])[1], mine = ver(document.documentElement.innerHTML); let asked = Date.now();
+const fresh = () => { if (document.hidden || Date.now() - asked < 6e4) return; asked = Date.now(); fetch("index.html", { cache: "reload" }).then(r => r.ok ? r.text() : "").then(t => { if (ver(t) && ver(t) !== mine) location.reload(); }).catch(() => {}); };
+document.addEventListener("visibilitychange", fresh); addEventListener("pageshow", fresh);
 })();
