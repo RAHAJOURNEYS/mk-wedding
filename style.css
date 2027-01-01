@@ -4,6 +4,7 @@
 @font-face{font-family:Jost;src:url(assets/jost-latin-400-normal.woff2);font-weight:400;font-display:swap}
 @font-face{font-family:Jost;src:url(assets/jost-latin-500-normal.woff2);font-weight:500;font-display:swap}
 @font-face{font-family:Jost;src:url(assets/jost-latin-600-normal.woff2);font-weight:600;font-display:swap}
+@font-face{font-family:Marjaan;src:url(assets/marjaan.woff2);font-display:swap}
 @font-face{font-family:Kanz;src:url(assets/kanz.woff2);font-display:block}
 :root{--ink:#3a261a;--soft:#6d5543;--gold:#8f6128;--line:#c79a5c;--cream:#fdf8ee;--sand:#f4e6cc;--maroon:#5c1420;--sky:#cfe5f2;--accent:var(--maroon);--serif:Cormorant,Georgia,serif;font-size:18px;color-scheme:light}
 :root.big{font-size:21.5px}
@@ -17,7 +18,7 @@ h1,h2,h3,h4,p,dl,dd,ul,ol,figure{margin:0}h1,h2,h3,.lead,.big{text-wrap:balance}
 h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1}h1{font-size:2.3rem}h2{font-size:1.65rem;margin-bottom:.5rem}h3{font-size:1.35rem;margin-bottom:.2rem}h1:focus{outline:0}
 a{color:inherit}button,select{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--line);outline-offset:3px}
-.kz{font-family:Kanz,serif;word-spacing:.22em;line-height:1.75;font-size:1.25em;font-weight:400}
+.kz{font-family:Marjaan,serif;word-spacing:.08em;line-height:1.75;font-size:1.25em;font-weight:400}
 .kz .lt{font-family:Jost,sans-serif;font-size:.78em;word-spacing:0}
 h1 .kz,h2 .kz{line-height:1.5;font-size:1.1em}h1 .lt,h2 .lt{font-family:var(--serif);font-size:.88em}
 .ic{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;flex:none}.ic .fill{fill:currentColor;fill-opacity:.25}
@@ -128,3 +129,5 @@ h1 .kz .lt,h2 .kz .lt{font-family:var(--serif);font-size:.88em}.tiles .kz .lt{fo
 .greet h1{font-size:min(2.9rem,12.2vw)}.ask-bar .btn{padding-inline:12px;font-size:min(1rem,5vw)}.w3 li{padding-left:1.35em;text-indent:-1.35em}.w3 li::before{display:inline-block;width:1.2em;text-indent:0;margin-right:.35em}
 @media(min-width:600px){svg.sky{width:600px;height:400px;margin-inline:auto;-webkit-mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000)}}
 #mdac-out~.muted{margin:14px 0 10px}
+.fn .fen{margin-top:-2px;opacity:.85}
+.count.today strong .kz{font-size:1em;line-height:1.4}.fn h2 .kz{line-height:1.3}

@@ -21,7 +21,7 @@ window.DETAILS = {
 
   functions: [
     {
-      id: "shitaabi", name: "Shitaabi", date: "2027-01-14", start: "18:30", end: "22:30",
+      id: "shitaabi", name: "Shitaabi", arabic: "شتابي", date: "2027-01-14", start: "18:30", end: "22:30",
       theme: "White Pearls", place: "masjid",
       plan: [
         ["6:30 pm", "Ladies"],
@@ -30,7 +30,7 @@ window.DETAILS = {
       ]
     },
     {
-      id: "mosalo", name: "Mama Mosalo", date: "2027-01-15", start: "12:00", end: "14:30",
+      id: "mosalo", name: "Mama Mosalo", arabic: "ماما موسالو", date: "2027-01-15", start: "12:00", end: "14:30",
       theme: "Sky Blue", place: "pj",
       plan: [
         ["12:00 pm", "Mama Mosalo"],
@@ -38,7 +38,7 @@ window.DETAILS = {
       ]
     },
     {
-      id: "darees", name: "Darees & Pannat", date: "2027-01-16", start: "17:30", end: "22:30",
+      id: "darees", name: "Darees & Pannat", arabic: "پرنوانو", date: "2027-01-16", start: "17:30", end: "22:30",
       theme: "Maroon", place: "masjid",
       plan: [
         ["5:30 to 7:15 pm", "Photographs"],

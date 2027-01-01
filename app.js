@@ -163,8 +163,9 @@ const calBtn = f => { const l = calLinks(f); return apple ? `<a class="btn" href
 const art = { shitaabi: '<img class="p1" src="assets/pearl.png" alt=""><img class="p2" src="assets/pearl.png" alt=""><img class="p3" src="assets/pearl.png" alt=""><img class="p4" src="assets/pearl.png" alt="">',
   mosalo: '<svg viewBox="0 0 200 200"><g fill="#fff"><path opacity=".75" d="M40 92h120a22 22 0 0 0-22-24 36 36 0 0 0-68-8 27 27 0 0 0-30 32z"/><path opacity=".5" d="M90 160h100a18 18 0 0 0-18-20 30 30 0 0 0-56-6 22 22 0 0 0-26 26z"/></g></svg>',
   darees: (() => { let s = ""; for (let i = 0; i < 12; i++) s += `<g transform="rotate(${i * 30} 100 100)"><path d="M100 100C84 70 88 40 100 14c12 26 16 56 0 86zM100 62c-5-10-4-20 0-29 4 9 5 19 0 29z"/><path d="M100 14c14 4 25 7 43 11.500"/></g>`; return `<svg viewBox="0 0 200 200"><g fill="none" stroke="#e0b878" stroke-width="1.300">${s}<circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="97"/></g></svg>`; })() };
+const fname = f => lang === "ar" && f.arabic ? ar(f.arabic) : esc(f.name);
 const fCard = f => { const p = D.places[f.place], done = now() > at(f.date, f.end), today = kl().slice(0, 10) === f.date; return `<article class="fn ${f.id} ${done ? "done" : ""}" id="f-${f.id}"><div class="fart" aria-hidden="true">${art[f.id] || ""}</div><div class="fin">
-  <p class="date">${nice(f.date)}${today && !done ? " <b>Today</b>" : ""}</p><h2>${esc(f.name)}</h2><dl>${f.plan.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>
+  <p class="date">${nice(f.date)}${today && !done ? " <b>Today</b>" : ""}</p><h2>${fname(f)}</h2>${lang === "ar" && f.arabic ? `<p class="fen">${esc(f.name)}</p>` : ""}<dl>${f.plan.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>
   <p class="wear"><b>Libas al-Anwar</b><span>Theme: ${esc(f.theme)}</span></p><p class="at">${ic("pin")}<span>${esc(p.name)}${p.map ? "" : `<small>Location coming soon</small>`}</span></p>
   <div class="row">${p.map ? ext(p.map, "Open map", "btn", ic("pin")) : ""}${calBtn(f)}</div></div></article>`; };
 
@@ -180,8 +181,8 @@ const V = {
   home() {
     const f = nextF(), d = kl().slice(0, 10), pt = part(); let c;
     if (!f) c = `<div class="count end"><h2>Shukran for celebrating with us</h2><p>Travel safely, and see you soon inshaAllah.</p></div>`;
-    else if (f.date === d) c = `<a class="count today" href="#functions"><small>Today</small><strong>${esc(f.name)}</strong><span>${esc(f.plan[0][0])} · ${esc(f.theme)}</span></a>`;
-    else { const n = Math.round((at(f.date, "00:00") - at(d, "00:00")) / 864e5); c = f === F[0] ? `<a class="count" href="#functions"><strong data-n="${n}">${n}</strong><span>${w(n === 1 ? "day1" : "days")}</span></a>` : `<a class="count today" href="#functions"><small>${n === 1 ? "Tomorrow" : "Next"}</small><strong>${esc(f.name)}</strong><span>${esc(f.plan[0][0])} · ${esc(f.theme)}</span></a>`; }
+    else if (f.date === d) c = `<a class="count today" href="#functions"><small>Today</small><strong>${fname(f)}</strong><span>${esc(f.plan[0][0])} · ${esc(f.theme)}</span></a>`;
+    else { const n = Math.round((at(f.date, "00:00") - at(d, "00:00")) / 864e5); c = f === F[0] ? `<a class="count" href="#functions"><strong data-n="${n}">${n}</strong><span>${w(n === 1 ? "day1" : "days")}</span></a>` : `<a class="count today" href="#functions"><small>${n === 1 ? "Tomorrow" : "Next"}</small><strong>${fname(f)}</strong><span>${esc(f.plan[0][0])} · ${esc(f.theme)}</span></a>`; }
     return `<section class="hero ${pt}"><div class="greet"><h1 tabindex="-1">${w("hello")}</h1><p>${w("welcome")}</p></div>${skyline()}</section><div class="wrap">${c}
     ${D.updates?.length ? `<div class="news">${D.updates.map(u => `<p>${esc(u)}</p>`).join("")}</div>` : ""}
     <nav class="tiles" aria-label="Sections">${TILES.map((t, i) => `<a href="#${t}" style="--i:${i}">${ic(t)}<span>${w(t)}</span></a>`).join("")}</nav>
@@ -205,7 +206,7 @@ const V = {
   functions() { const n = nextF(), list = n ? [n, ...F.filter(f => f !== n && now() < at(f.date, f.end)), ...F.filter(f => now() >= at(f.date, f.end))] : F; return head("functions", "funcs") + `<div class="fns">${list.map(fCard).join("")}</div>`; },
   locations() {
     const c = (k, label, n) => { const p = D.places[k]; return `<section class="card loc"><p class="date">${label}</p><h2>${esc(p.name)}</h2>${p.address ? `<p>${esc(p.address)}</p>` : ""}${n ? `<p class="warn">${n}</p>` : ""}${p.map ? "" : `<p class="soon">Location coming soon</p>`}<div class="row">${p.map ? ext(p.map, "Open map", "btn solid", ic("pin")) : ""}${p.address && p.map && k !== "masjid" ? `<button class="btn" data-copy="${esc(p.name + ", " + p.address)}">Copy address</button>` : ""}${p.phone ? `<a class="btn" href="${tel(p.phone)}">Call</a>` : ""}</div></section>`; };
-    return head("locations") + `<div class="wrap">${c("hotel", "Where you're staying", "City Centre, near KLCC. Not the Chinatown branch.")}${c("masjid", "Shitaabi · Darees & Pannat")}${c("pj", "Mama Mosalo")}${c("airport", "Arriving and leaving", "The airlines our guests are flying use Terminal 1. Check your ticket.")}</div>`;
+    return head("locations") + `<div class="wrap">${c("hotel", "Where you're staying", "City Centre, near KLCC. Not the Chinatown branch.")}${c("masjid", fname(F[0]) + " · " + fname(F[2]))}${c("pj", fname(F[1]))}${c("airport", "Arriving and leaving", "The airlines our guests are flying use Terminal 1. Check your ticket.")}</div>`;
   },
   namaaz() {
     const d = kl().slice(0, 10), N = window.NAMAAZ, ks = Object.keys(N), s = N[d] ? d : "2027-01-14";
