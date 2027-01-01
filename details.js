@@ -52,6 +52,7 @@ window.DETAILS = {
     }
   ],
 
+  // waze: opens Waze at the exact pin (the numbers are latitude,longitude). Leave it out and only Google Maps shows.
   // map: paste a Google Maps link. Leave it as "" and the page says "coming soon".
   places: {
     airport: {
@@ -63,14 +64,17 @@ window.DETAILS = {
       name: "Four Points by Sheraton Kuala Lumpur, City Centre",
       address: "Corner of Jalan Sultan Ismail & Jalan Ampang, 50450 Kuala Lumpur, Malaysia",
       map: "https://www.google.com/maps/search/?api=1&query=Four+Points+by+Sheraton+Kuala+Lumpur+City+Centre",
+      waze: "https://waze.com/ul?ll=3.157586,101.705722&navigate=yes",
       phone: "+60327069099"
     },
     masjid: {
       name: "Shujaee Masjid", address: "Kuala Lumpur, Malaysia",
-      map: "https://maps.app.goo.gl/1x6sEdL3ntnBCYSE8"
+      map: "https://maps.app.goo.gl/1x6sEdL3ntnBCYSE8",
+      waze: "https://waze.com/ul?ll=3.1833758,101.7046458&navigate=yes"
     },
     pj: {
-      name: "Petaling Jaya", address: "", map: "https://maps.app.goo.gl/9uMMJDtCoJAPvdHz7"
+      name: "Petaling Jaya", address: "", map: "https://maps.app.goo.gl/9uMMJDtCoJAPvdHz7",
+      waze: "https://waze.com/ul?q=11A%20Jalan%2012%2F17%2C%20Seksyen%2012%2C%2046200%20Petaling%20Jaya&navigate=yes"
     }
   }
 };
