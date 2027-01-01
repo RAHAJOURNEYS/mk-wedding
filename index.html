@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Khadija &amp; Mustafa · Kuala Lumpur</title>
+<meta name="claude:search" content="A wedding guest guide for phones. Opens like a pearl and gold invitation with music, then shows functions, travel checklist, prayer times, food guidance, places to visit and help buttons in English and Lisaan ud-Dawat.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f6e8cd">
+<meta name="description" content="Everything for our guests in one place: functions, travel, namaaz times, food and places to enjoy.">
+<meta property="og:title" content="Khadija &amp; Mustafa · Kuala Lumpur">
+<meta property="og:description" content="Ahlan wa sahlan! Everything for our guests in one place.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rahajourneys.github.io/mk-wedding/">
+<meta property="og:image" content="https://rahajourneys.github.io/mk-wedding/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" href="assets/icon.png"><link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preload" href="assets/kanz.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<noscript><p style="padding:40px 24px">Please turn on JavaScript to open the guide, or WhatsApp Mustafa on +973 3467 8653.</p></noscript>
+
+<section id="opening" aria-label="Opening">
+  <div class="veil"></div>
+  <p class="ahlan" lang="ar" dir="rtl">اهلا وسهلا!</p>
+  <div class="stage">
+    <div class="names" id="names" role="img" aria-label="Khadija and Mustafa"></div>
+    <div class="glow"></div>
+    <div class="shell" id="shell" aria-hidden="true"></div>
+    <img class="pearl" src="assets/pearl.png" alt="">
+  </div>
+  <div class="foot">
+    <p class="when">Kuala Lumpur, 14–16 January 2027</p>
+    <button id="tap" class="tap">Tap to open</button>
+    <div class="langs" id="langs">
+      <button data-l="en">English</button>
+      <button data-l="ar" class="kz" lang="ar">لسان الدعوة</button>
+      <button data-l="la">Lisaan ud-Dawat</button>
+    </div>
+  </div>
+</section>
+
+<header id="bar">
+  <a href="#home" class="mono" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M14.5 5 8 12l6.5 7"/></svg><i></i><b>Home</b></a>
+  <span></span>
+  <button id="lang" aria-label="Change language"></button>
+  <button id="size" aria-label="Larger text">A<small>A</small></button>
+  <button id="mute" aria-label="Music off"></button>
+</header>
+<main id="view"></main>
+<div id="sheet" role="dialog" aria-modal="true" hidden></div>
+<div id="toast" role="status"></div>
+<audio id="music" src="assets/music.mp3" loop preload="auto"></audio>
+<script src="details.js"></script>
+<script src="guide.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
