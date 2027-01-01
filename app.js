@@ -96,7 +96,7 @@ const ic = (n, c = "") => `<svg class="ic ${c}" viewBox="0 0 64 64" aria-hidden=
 
 /* ---------- Music ---------- */
 const music = $("#music"), muteB = $("#mute"); let muted = store.get("mute") === "1", begun = false;
-music.volume = .55;
+music.volume = 1; // iPhones ignore this, so the quiet level is in the file itself
 const paint = () => { const on = !music.paused; muteB.innerHTML = ic(on ? "on" : "off"); muteB.setAttribute("aria-label", on ? "Turn music off" : "Turn music on"); };
 const play = () => muted ? Promise.resolve() : music.play().then(() => { begun = true; }).catch(() => {});
 ["play", "pause"].forEach(e => music.addEventListener(e, paint));
