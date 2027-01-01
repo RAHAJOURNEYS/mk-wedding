@@ -33,8 +33,8 @@ window.WORDS = {
   times:    ["Every time here is for Kuala Lumpur.", "Aa sagla times Kuala Lumpur na che.", "اْ سگلا times، Kuala Lumpur نا چھے"],
   ideas:    ["Ideas for every age, for the hours between functions.", "Har age waste ideas, functions ni vachma farva waste.", "هر age واسطے ideas، functions ني وچما پهروا واسطے"],
   hotelask: ["The hotel knows we don't eat seafood. Please still double-check every dish.", "Hotel ne inform kidu che, to bhi har dish ma seafood nu zaroor puchjo.", "Hotel نے inform كيدو چھے، تو بهي هر dish ما seafood نو ضرور پوچهجو"],
-  phr:      ["Tap a card to hear it and see what it means.", "Card par tap karjo.", "Card پر tap كرجو"],
-  grab:     ["There's no Uber in Malaysia, so download Grab before you travel. It's handy for malls, shopping and outings.", "Malaysia ma Uber nathi, Grab app download kari lejo. Mall, shopping ane farva ma kaam aawse.", "Malaysia ما Uber نتهي، Grab app download كري ليجو۔ Mall، shopping انے پهروا ما كام اْوسے"],
+  phr:      ["Tap a card to hear it.", "Card par tap karjo.", "Card پر tap كرجو"],
+  grab:     ["Malaysia has no Uber. Grab does the same job for your own outings, like malls and shopping, and you see the fare before you book. The same app also delivers food to your hotel. Add a note saying “no seafood, no belacan”, and check the food before you eat.", "Malaysia ma Uber nathi, Grab app download kari lejo. Mall, shopping ane farva ma kaam aawse.", "Malaysia ما Uber نتهي، Grab app download كري ليجو۔ Mall، shopping انے پهروا ما كام اْوسے"],
   emergency:["In an emergency, call 999.", "Emergency hoi to 999 par call karjo.", "Emergency هوئي تو 999 پر call كرجو"],
   helplead: ["One tap opens WhatsApp with the message already started.", "Kai bhi kaam hoi to Mustafa ne WhatsApp karjo.", "كئي بهي كام هوئي تو مصطفى نے WhatsApp كرجو"],
   update:   ["We update this page as plans are finalised, so please check it from time to time.", "Aa website update thaati rehse, time to time check karta rehjo.", "اْ website update تهاتي رهسے، time to time check كرتا رهجو"]
