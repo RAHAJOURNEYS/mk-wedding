@@ -298,7 +298,7 @@ function route(keep) {
   paintWx();
   if (!calm && keep !== true) $$(".tiles .ic *, .head > .ic *", view).forEach(e => e.setAttribute("pathLength", 1));
   if (k === "home" && !calm && !keep) count();
-  document.title = k === "home" ? "Khadija & Mustafa · Kuala Lumpur" : W[k][0] + " · Khadija & Mustafa";
+  document.title = k === "home" ? "Mustafa & Khadijah · Kuala Lumpur" : W[k][0] + " · Mustafa & Khadijah";
   if (keep !== true) { scrollTo(0, 0); if (!document.body.classList.contains("closed") && k !== "home") $("h1", view)?.focus({ preventScroll: true }); }
 }
 function count() { const e = $("[data-n]"); if (!e) return; const n = +e.dataset.n, s = performance.now(); const f = t => { const p = Math.min(1, (t - s) / 900); e.textContent = Math.round(n * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
