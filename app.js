@@ -31,7 +31,7 @@ const ext = (href, label, cls = "btn", icon = "") => `<a class="${cls}" href="${
 const I = {
   fly: '<rect x="14" y="8" width="36" height="48" rx="5"/><circle cx="32" cy="28" r="10"/><path d="M22 28h20M32 18c-7 6-7 14 0 20 7-6 7-14 0-20M24 47h16"/>',
   land: '<path d="M8 54h48M10 31l7 3 12 2 14 4c4 1 8 1 9-1s-2-5-6-6l-11-3-9-16-5-1 4 15-9-2-4-6-3-1 1 10"/>',
-  functions: '<path d="M24.8 40.5L4.8 35.8A4.6 4.9 0 0 1 8.0 27.8A4.6 4.9 0 0 1 13.2 21.0A4.6 4.9 0 0 1 20.0 16.2A4.6 4.9 0 0 1 27.9 13.6A4.6 4.9 0 0 1 36.1 13.6A4.6 4.9 0 0 1 44.0 16.2A4.6 4.9 0 0 1 50.8 21.0A4.6 4.9 0 0 1 56.0 27.8A4.6 4.9 0 0 1 59.2 35.8L39.2 40.5"/><path d="M23.3 37.5L8.7 28.2M25.2 35.1L13.7 21.7M27.7 33.3L20.4 17.0M30.5 32.4L28.0 14.5M33.5 32.4L36.0 14.5M36.3 33.3L43.6 17.0M38.8 35.1L50.3 21.7M40.7 37.5L55.3 28.2" stroke-width="1.5"/><path d="M8.0 42.5q3.43 4.6 6.86 0q3.43 4.6 6.86 0q3.43 4.6 6.86 0q3.43 4.6 6.86 0q3.43 4.6 6.86 0q3.43 4.6 6.86 0q3.43 4.6 6.86 0"/><path d="M8 42.5C10 53 20 58.500 32 58.500S54 53 56 42.5"/><path d="M14.9 46Q19.7 53 24.8 58.3M21.7 46Q24.6 53 27.7 58.3M28.6 46Q29.5 53 30.6 58.3M35.4 46Q34.5 53 33.4 58.3M42.3 46Q39.4 53 36.3 58.3M49.1 46Q44.3 53 39.2 58.3" stroke-width="1.5"/><circle cx="32" cy="37.5" r="5" fill="currentColor" stroke="none"/>',
+  functions: '<path d="M10 27 32 11 54 27V55H10Z"/><path d="M10 28 27 42M54 28 37 42M11 54 27 41Q32 37.500 37 41L53 54"/><path d="M17 33V20H47V33"/><path d="m32 19.500 1.700 3.300 3.600.500-2.600 2.500.600 3.600-3.300-1.700-3.300 1.700.600-3.600-2.600-2.500 3.600-.500z" class="fill"/>',
   locations: '<path d="M32 57C22 44 15 35 15 25a17 17 0 0 1 34 0c0 10-7 19-17 32z"/><circle cx="32" cy="25" r="6.5"/>',
   namaaz: '<path d="M12 56V30C12 21 15.500 16 21.500 12.700L32 7 42.500 12.700C48.500 16 52 21 52 30V56"/><path d="M22.500 56V31C22.500 26 24.500 23.300 27.500 21.500L32 19 36.500 21.500C39.500 23.300 41.500 26 41.500 31V56"/><path d="M10 30.500H24M40 30.500H54" stroke-width="2.300"/><path d="M17.300 31V56M46.700 31V56" stroke-width="1.400"/><path d="M7 56.500H57"/><path d="M32 26V33M32 33C29 35 28.500 37 28.500 39A3.500 3.500 0 0 0 35.500 39C35.500 37 35 35 32 33Z" stroke-width="1.700"/>',
   eat: '<circle cx="32" cy="33" r="15"/><circle cx="32" cy="33" r="9"/><path d="M9 12v12c0 5 6 5 6 0V12M12 12v42M55 54V12c-6 3-6 15-1 22"/>',
@@ -72,28 +72,6 @@ const I = {
 };
 const ic = (n, c = "") => `<svg class="ic ${c}" viewBox="0 0 64 64" aria-hidden="true">${I[n]}</svg>`;
 
-/* ---------- Opening shell, drawn as a real scallop ---------- */
-(() => {
-  const n = 9, cx = 200, cy = 318, R = 286, span = 148, pts = [], r = a => a * Math.PI / 180;
-  const pt = (deg, rad) => [cx + rad * Math.sin(r(deg)), cy - rad * Math.cos(r(deg)) * .93];
-  let edge = "", ribs = "", bands = "";
-  for (let i = 0; i <= n; i++) pts.push(-span / 2 + span / n * i);
-  const rad = a => R * (1 - .1 * Math.pow(Math.abs(a) / 74, 2));
-  edge = `M${cx - 26} ${cy}L${pt(pts[0], rad(74)).join(" ")}`;
-  for (let i = 0; i < n; i++) {
-    const a = pts[i], b = pts[i + 1], m = (a + b) / 2, A = pt(a, rad(a)), B = pt(b, rad(b)), M = pt(m, rad(m) + 30);
-    edge += `Q${M.join(" ")} ${B.join(" ")}`;
-    const f = pt(a, 20), g = pt(b, 20), mm = pt(m, 20);
-    bands += `<path fill="url(#rb)" opacity=".55" d="M${f}L${A}Q${M} ${B}L${g}Z"/><path fill="#fff" opacity=".5" d="M${mm}L${pt(m - 2.300, rad(m))}Q${pt(m, rad(m) + 12)} ${pt(m + 2.300, rad(m))}Z"/>`;
-    if (i) ribs += `<path d="M${f}L${A}"/>`;
-  }
-  edge += `L${cx + 26} ${cy}Z`;
-  let rings = ""; for (const k of [.45, .66, .84]) { let d = ""; pts.forEach((a, i) => { const A = pt(a, rad(a) * k); if (!i) d = `M${A}`; else { const m = (pts[i - 1] + a) / 2; d += `Q${pt(m, rad(m) * k + 18 * k)} ${A}`; } }); rings += `<path d="${d}"/>`; }
-  const defs = `<defs><radialGradient id="lid" gradientUnits="userSpaceOnUse" cx="200" cy="330" r="320"><stop offset="0" stop-color="#b98a4c"/><stop offset=".3" stop-color="#e7cb9a"/><stop offset=".72" stop-color="#fdf3e0"/><stop offset=".9" stop-color="#f3dcb6"/><stop offset="1" stop-color="#d9b27a"/></radialGradient><linearGradient id="rb"><stop offset="0" stop-color="#b98a4c" stop-opacity=".6"/><stop offset=".45" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#b98a4c" stop-opacity=".5"/></linearGradient></defs>`;
-  const half = k => `<svg class="${k}" viewBox="-96 10 592 335">${k === "lidv" ? defs : ""}<path d="${edge}" fill="url(#lid)"/>${bands}<g fill="none" stroke="#a87436" stroke-opacity=".55" stroke-width="1.300">${ribs}</g><g fill="none" stroke="#b98a4c" stroke-opacity=".28" stroke-width="1.500">${rings}</g><path d="${edge}" fill="none" stroke="#b98a4c" stroke-width="2.500"/><path d="M150 ${cy - 4}q50 -26 100 0l14 22q-64 22 -128 0z" fill="url(#lid)" stroke="#b98a4c" stroke-width="2"/></svg>`;
-  $("#shell").innerHTML = half("lidv");
-})();
-
 /* ---------- Music ---------- */
 const music = $("#music"), muteB = $("#mute"); let muted = store.get("mute") === "1", begun = false;
 music.volume = 1; // iPhones ignore this, so the quiet level is in the file itself
@@ -108,7 +86,7 @@ play(); paint();
 
 /* ---------- Opening ---------- */
 const op = $("#opening"); let opened = false;
-const enter = () => { op.classList.add("gone"); document.body.classList.remove("closed"); setTimeout(() => op.hidden = true, calm ? 0 : 900); route(); };
+const enter = () => { op.classList.add("gone"); document.body.classList.remove("closed"); setTimeout(() => op.hidden = true, calm ? 0 : 1250); route(); };
 const open = () => {
   if (opened) return; opened = true; op.classList.add("open");
   setTimeout(() => $("#langs button").focus({ preventScroll: true }), calm ? 0 : 3000);
@@ -162,9 +140,9 @@ const calLinks = f => { const p = D.places[f.place], z = t => new Date(at(f.date
 const ICS = { shitaabi: "2027-01-14 18:30 22:30 masjid", mosalo: "2027-01-15 11:30 14:30 pj", darees: "2027-01-16 17:30 22:30 masjid" };
 const apple = /iPhone|iPad|Macintosh/.test(navigator.userAgent);
 const calBtn = f => { const l = calLinks(f); return apple ? `<a class="btn" href="${ICS[f.id] === [f.date, f.start, f.end, f.place].join(" ") ? `calendar/${f.id}.ics` : "data:text/calendar;charset=utf-8," + encodeURIComponent(l.i)}">${ic("cal")}Add to calendar</a>` : ext(l.g, "Add to calendar", "btn", ic("cal")); };
-const art = { shitaabi: '<img class="p1" src="assets/pearl.png" alt=""><img class="p2" src="assets/pearl.png" alt=""><img class="p3" src="assets/pearl.png" alt=""><img class="p4" src="assets/pearl.png" alt="">',
+const art = { shitaabi: '<img class="p1" src="assets/pearl.png" alt=""><img class="p2" src="assets/pearl.png" alt=""><img class="p3" src="assets/pearl.png" alt=""><img class="p4" src="assets/pearl.png" alt=""><img class="gy" src="assets/gyp.webp" alt=""><img class="gy r" src="assets/gyp.webp" alt="">',
   mosalo: '<svg viewBox="0 0 200 200"><g fill="#fff"><path opacity=".75" d="M40 92h120a22 22 0 0 0-22-24 36 36 0 0 0-68-8 27 27 0 0 0-30 32z"/><path opacity=".5" d="M90 160h100a18 18 0 0 0-18-20 30 30 0 0 0-56-6 22 22 0 0 0-26 26z"/></g></svg>',
-  darees: '<img class="med" src="assets/medallion.webp" alt="">' };
+  darees: '<img class="med" src="assets/medallion.webp" alt=""><img class="vf" src="assets/vine.webp" alt=""><img class="vf r" src="assets/vine.webp" alt=""><img class="rf" src="assets/rose.webp" alt=""><img class="rf r" src="assets/rose.webp" alt="">' };
 const trip = t => t ? `<p class="at trip">${ic("clock")}<span>${esc(t)}</span></p>` : "";
 const fname = f => lang === "ar" && f.arabic ? ar(f.arabic) : esc(f.name);
 const fCard = f => { const p = D.places[f.place], done = now() > at(f.date, f.end), today = kl().slice(0, 10) === f.date; return `<article class="fn ${f.id} ${done ? "done" : ""}" id="f-${f.id}"><div class="fart" aria-hidden="true">${art[f.id] || ""}</div><div class="fin">
@@ -194,7 +172,7 @@ function loadWx() {
 }
 
 /* ---------- Small builders ---------- */
-const head = (k, l) => `<div class="head">${ic(k)}<h1 tabindex="-1">${w(k)}</h1>${lang !== "en" && W[k][0] !== W[k][ix()] ? `<p class="en">${esc(W[k][0])}</p>` : ""}${l ? lead(l) : ""}</div>`;
+const head = (k, l) => `<div class="head"><img class="vn" src="assets/vine.webp" alt=""><img class="vn s" src="assets/vine.webp" alt="">${ic(k)}<h1 tabindex="-1">${w(k)}</h1>${lang !== "en" && W[k][0] !== W[k][ix()] ? `<p class="en">${esc(W[k][0])}</p>` : ""}${l ? lead(l) : ""}</div>`;
 const ul = a => `<ul class="dots">${a.map(x => `<li>${x}</li>`).join("")}</ul>`;
 const waBtn = (label, msg, cls = "btn wide solid") => ext(wa(msg), label, cls, ic("chat"));
 const changed = () => `<aside class="note"><p>${w("change")}</p>${lang !== "en" ? `<p class="sub">${esc(W.change[0])}</p>` : ""}${waBtn("Tell Mustafa", "Afdal us Salaam! My travel plans have changed.\nName: \nNew flight number: \nNew date and time: ", "btn solid")}</aside>`;
@@ -207,7 +185,7 @@ const V = {
     if (!f) c = `<div class="count end"><h2>Shukran for celebrating with us</h2><p>Travel safely, and see you soon inshaAllah.</p></div>`;
     else if (f.date === d) c = `<a class="count today" href="#functions"><small>Today</small><strong>${fname(f)}</strong><span>${esc(f.plan[0][0])} · ${esc(f.theme)}</span></a>`;
     else { const n = Math.round((at(f.date, "00:00") - at(d, "00:00")) / 864e5); c = f === F[0] ? `<a class="count" href="#functions"><strong data-n="${n}">${n}</strong><span>${w(n === 1 ? "day1" : "days")}</span></a>` : `<a class="count today" href="#functions"><small>${n === 1 ? "Tomorrow" : "Next"}</small><strong>${fname(f)}</strong><span>${esc(f.plan[0][0])} · ${esc(f.theme)}</span></a>`; }
-    return `<section class="hero ${pt}"><div class="greet"><h1 tabindex="-1">${w("hello")}</h1><p>${w("welcome")}</p></div>${skyline()}</section><div class="wrap">${c}
+    return `<section class="hero ${pt}"><img class="vn" src="assets/vine.webp" alt=""><img class="vn b" src="assets/vine.webp" alt=""><img class="vn r" src="assets/vine.webp" alt=""><img class="vn r b" src="assets/vine.webp" alt=""><img class="rs" src="assets/rose.webp" alt=""><img class="rs r" src="assets/rose.webp" alt=""><div class="rim"><div class="win"><div class="greet"><h1 tabindex="-1">${w("hello")}</h1><p>${w("welcome")}</p></div>${skyline()}</div></div></section><div class="wrap">${c}
     ${D.updates?.length ? `<div class="news">${D.updates.map(u => `<p>${esc(u)}</p>`).join("")}</div>` : ""}
     <nav class="tiles" aria-label="Sections">${TILES.map((t, i) => `<a href="#${t}" style="--i:${i}">${ic(t)}<span>${w(t)}</span></a>`).join("")}</nav>
     ${f ? `<section class="wxs"><h2>Kuala Lumpur weather</h2><div id="wx"></div></section>` : ""}
@@ -313,9 +291,10 @@ function route(keep) {
   const k = V[location.hash.slice(1)] ? location.hash.slice(1) : "home", f = nextF(), d = kl().slice(0, 10);
   document.body.dataset.page = k; document.body.dataset.mood = f && f.date === d ? f.id : "";
   const help = k === "help" ? "" : `<div class="ask-bar">${ext(wa("Afdal us Salaam! "), w("wa"), "btn wide solid", ic("chat"))}</div>`;
-  view.innerHTML = `<div class="page">${V[k]()}</div>${help}<footer><p>Background music: Murtaza Raghib · © 2027 MQS Solutions</p></footer>`;
+  view.innerHTML = `<div class="page">${V[k]()}</div>${help}<footer><img class="vn" src="assets/vine.webp" alt=""><img class="vn r" src="assets/vine.webp" alt=""><i></i><p>Background music: Murtaza Raghib · © 2027 MQS Solutions</p></footer>`;
   if (k === "explore") drawPlaces();
   paintWx();
+  if (!calm && keep !== true) $$(".tiles .ic *, .head > .ic *", view).forEach(e => e.setAttribute("pathLength", 1));
   if (k === "home" && !calm && !keep) count();
   document.title = k === "home" ? "Khadija & Mustafa · Kuala Lumpur" : W[k][0] + " · Khadija & Mustafa";
   if (keep !== true) { scrollTo(0, 0); if (!document.body.classList.contains("closed") && k !== "home") $("h1", view)?.focus({ preventScroll: true }); }
