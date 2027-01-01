@@ -126,3 +126,4 @@ h1 .kz .lt,h2 .kz .lt{font-family:var(--serif);font-size:.88em}.tiles .kz .lt{fo
 .head h1{font-size:2.5rem;padding-right:72px}.days button{padding:7px 2px;border-radius:18px}ul+p,section>p+ul{margin-top:12px}.card .row+p{margin-top:10px}
 .fn .btn,.loc .btn{padding-inline:15px}.fn.darees .fart svg{opacity:.55;top:-80px;right:-90px}
 .greet h1{font-size:min(2.9rem,12.2vw)}.ask-bar .btn{padding-inline:12px;font-size:min(1rem,5vw)}.w3 li{padding-left:1.35em;text-indent:-1.35em}.w3 li::before{display:inline-block;width:1.2em;text-indent:0;margin-right:.35em}
+@media(min-width:600px){svg.sky{width:600px;height:400px;margin-inline:auto;-webkit-mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000)}}
