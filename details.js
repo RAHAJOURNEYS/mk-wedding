@@ -32,11 +32,11 @@ window.DETAILS = {
       ]
     },
     {
-      id: "mosalo", name: "Mama Mosalo", arabic: "ماما موسالو", date: "2027-01-15", start: "12:00", end: "14:30",
+      id: "mosalo", name: "Mama Mosalo", arabic: "ماما موسالو", date: "2027-01-15", start: "11:30", end: "14:30",
       dress: "", theme: "Sky Blue", place: "pj",
       travel: "About 30 to 45 min from the hotel in Friday midday traffic",
       plan: [
-        ["12:00 pm", "Mama Mosalo"],
+        ["11:30 am", "Mama Mosalo"],
         ["Afterwards", "Lunch"]
       ]
     },
@@ -70,7 +70,7 @@ window.DETAILS = {
       map: "https://maps.app.goo.gl/1x6sEdL3ntnBCYSE8"
     },
     pj: {
-      name: "Petaling Jaya", address: "11A, Jalan 12/17, Seksyen 12, 46200 Petaling Jaya, Selangor", map: "https://maps.app.goo.gl/9uMMJDtCoJAPvdHz7"
+      name: "Petaling Jaya", address: "", map: "https://maps.app.goo.gl/9uMMJDtCoJAPvdHz7"
     }
   }
 };
